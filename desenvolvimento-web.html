@@ -53,12 +53,46 @@
         <div class="section-heading reveal"><p class="eyebrow">Diário de bordo</p><h2>Registro das aulas</h2><p>Acompanhamento da semana 7 à semana 14.</p></div>
         <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>7</span> SEMANA</div><div><h3>Testes de software</h3><p>Qualidade, confiabilidade, tipos e níveis de teste, trabalho da equipe e automação.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> Escolher o teste depende do que se quer verificar, de um método isolado à comunicação entre componentes.</p><a class="download-link" href="#testes-integracao">Ver prática de testes de integração</a></div></div></article>
         <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>8</span> SEMANA</div><div><h3>Prova</h3><p>Semana reservada à avaliação da disciplina.</p></div></div></article>
-        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>9</span> SEMANA</div><div><h3>Semana de Tecnologia</h3><p>Semana dedicada à programação da Semana de Tecnologia.</p></div></div></article>
-        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>10</span> SEMANA</div><div><h3>Conexão com MongoDB</h3><p>Tutorial de conexão do MongoDB no contexto de uma API Spring Boot.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> Configurar a conexão é o primeiro passo para separar a API do armazenamento dos dados.</p></div></div></article>
-        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>11</span> SEMANA</div><div><h3>Spring Security com MongoDB</h3><p>Proteção da API com autenticação, controle de acesso e validação dos dados de entrada.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> Autenticar identifica quem faz a requisição. Autorizar define quais operações essa pessoa pode executar.</p><a class="download-link" href="#seguranca-spring">Ver prática no mongoapp</a></div></div></article>
-        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>12</span> SEMANA</div><div><h3>Desenvolvimento do Projeto Integrador</h3><p>Semana dedicada ao desenvolvimento do projeto em grupo.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> O PI permite aplicar os conteúdos de Web III em uma aplicação com frontend, API e banco de dados.</p><a class="download-link" href="projeto-integrador.html">Ver o Projeto Integrador</a></div></div></article>
-        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>13</span> SEMANA</div><div><h3>SPA e MPA</h3><p>Comparação entre a navegação em um único documento e a navegação que carrega uma nova página.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> A escolha da arquitetura afeta o carregamento e o que acontece com os dados temporários durante a navegação.</p><a class="download-link" href="#spa-mpa">Ver comparação no TaskFlow Pro</a></div></div></article>
-        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>14</span> SEMANA</div><div><h3>SEO na prática</h3><p>Otimização para mecanismos de busca, com foco na organização, descoberta e qualidade das páginas.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> Uma página clara para pessoas e mecanismos de busca depende de estrutura, desempenho e acessibilidade.</p><a class="download-link" href="#seo-lab">Ver demonstração no SEO Lab</a></div></div></article>
+        <article id="semana-9" class="lesson-detail reveal">
+          <div class="lesson-detail-head"><div class="lesson-date"><span>9</span> SEMANA</div><div>
+            <h3>Semana de Tecnologia</h3><p>Encontro reservado à programação da Semana de Tecnologia.</p>
+          </div></div>
+        </article>
+        <article id="semana-10" class="lesson-detail reveal">
+          <div class="lesson-detail-head"><div class="lesson-date"><span>10</span> SEMANA</div><div>
+            <h3>API Spring Boot com MongoDB Atlas</h3><p>O tutorial configura a conexão com o MongoDB Atlas, mapeia usuários como documentos e usa o Spring Data MongoDB para persistir os dados. A API organiza cadastro, consulta, edição e exclusão nas camadas de controller, serviço e repositório.</p>
+            <p class="lesson-reflection"><strong>Aprendizado:</strong> O controller recebe a requisição, o serviço organiza a operação e o repositório conversa com o banco. Na prática, use uma variável de ambiente para a credencial e restrinja o acesso de rede ao banco.</p>
+            <div class="integration-downloads"><a class="download-link" href="assets/atividades/web-iii/material-aulas/semana-10-mongodb-atlas.docx" download>Baixar tutorial de conexão (DOCX)</a></div>
+          </div></div>
+        </article>
+        <article id="semana-11" class="lesson-detail reveal">
+          <div class="lesson-detail-head"><div class="lesson-date"><span>11</span> SEMANA</div><div>
+            <h3>Spring Security com MongoDB local</h3><p>A aula apresentou o cadastro com senha protegida por BCrypt, autenticação por e-mail e senha, emissão de JWT e controle de rotas pelos perfis USER e ADMIN.</p>
+            <p class="lesson-reflection"><strong>Aprendizado:</strong> O BCrypt protege a senha armazenada, o JWT identifica o usuário nas requisições autenticadas e o perfil define quais operações ele pode acessar.</p>
+            <div class="integration-downloads"><a class="download-link" href="assets/atividades/web-iii/material-aulas/semana-11-spring-security-mongodb.docx" download>Baixar tutorial de segurança (DOCX)</a> <a class="download-link" href="#seguranca-spring">Ver prática no mongoapp</a></div>
+          </div></div>
+        </article>
+        <article id="semana-12" class="lesson-detail reveal">
+          <div class="lesson-detail-head"><div class="lesson-date"><span>12</span> SEMANA</div><div>
+            <h3>Desenvolvimento do Projeto Integrador</h3><p>Semana dedicada ao desenvolvimento do ImobFiscal em grupo.</p>
+            <p class="lesson-reflection"><strong>Aprendizado:</strong> O PI conecta os conteúdos de Web III em uma aplicação com frontend, API e banco de dados.</p>
+            <div class="integration-downloads"><a class="download-link" href="projeto-integrador.html">Ver o Projeto Integrador</a></div>
+          </div></div>
+        </article>
+        <article id="semana-13" class="lesson-detail reveal">
+          <div class="lesson-detail-head"><div class="lesson-date"><span>13</span> SEMANA</div><div>
+            <h3>Single Page Application (SPA)</h3><p>A aula apresentou exemplos, arquitetura e limitações das SPAs. A atividade em dupla pediu uma demonstração prática das vantagens e desvantagens. O TaskFlow Pro faz essa comparação com uma MPA.</p>
+            <p class="lesson-reflection"><strong>Aprendizado:</strong> A forma de navegar afeta o carregamento e a preservação do estado durante o uso.</p>
+            <div class="integration-downloads"><a class="download-link" href="assets/atividades/web-iii/material-aulas/semana-13-spa.pptx" download>Baixar slides sobre SPA (PPTX)</a> <a class="download-link" href="#spa-mpa">Ver comparação no TaskFlow Pro</a></div>
+          </div></div>
+        </article>
+        <article id="semana-14" class="lesson-detail reveal">
+          <div class="lesson-detail-head"><div class="lesson-date"><span>14</span> SEMANA</div><div>
+            <h3>SEO, HTML semântico e desempenho</h3><p>A aula abordou rastreamento, indexação, apresentação dos resultados, HTML semântico e Core Web Vitals. A atividade em dupla pediu um exemplo prático relacionando SEO com SPA e MPA.</p>
+            <p class="lesson-reflection"><strong>Aprendizado:</strong> Reservar espaço para imagens reduz mudanças no layout. Dar retorno visual imediato ajuda a comunicar que um clique foi recebido. Se a imagem for o elemento principal que determina o LCP, o carregamento tardio pode atrasá-la.</p>
+            <div class="integration-downloads"><a class="download-link" href="assets/atividades/web-iii/material-aulas/semana-14-seo.pptx" download>Baixar slides sobre SEO (PPTX)</a> <a class="download-link" href="#exemplo-seo-aula">Comparar o exemplo da aula</a> <a class="download-link" href="#seo-lab">Abrir a seção do SEO Lab</a></div>
+          </div></div>
+        </article>
       </section>
 
       <section id="atividades" class="section activities-section">
@@ -107,6 +141,14 @@
             <p>A prática mostrou a diferença entre uma API que apenas funciona e uma API preparada para proteger usuários, credenciais e rotas.</p>
             <a class="download-link" href="#seguranca-spring">Ver análise e implementação →</a>
           </article>
+        </div>
+      </section>
+
+      <section id="exemplo-seo-aula" class="section activity-document-section">
+        <div class="section-heading reveal"><p class="eyebrow">Semana 14 · Exemplo da aula</p><h2>Uma página, duas versões</h2><p>Compare as versões do artigo demonstrativo e clique no botão de compra em cada uma. A compra é simulada.</p></div>
+        <div class="integration-layout">
+          <article class="integration-panel reveal"><h3>Versão inicial</h3><p>A imagem não tem dimensões explícitas. Ao clicar, o botão permanece igual até aparecer o aviso.</p><a class="download-link" href="assets/atividades/web-iii/material-aulas/exemplo-seo/problema.html">Abrir versão inicial</a></article>
+          <article class="integration-panel reveal"><h3>Versão ajustada</h3><p>A imagem tem espaço reservado e o botão exibe “Carregando...” logo após o clique.</p><a class="download-link" href="assets/atividades/web-iii/material-aulas/exemplo-seo/solucao.html">Abrir versão ajustada</a></article>
         </div>
       </section>
 

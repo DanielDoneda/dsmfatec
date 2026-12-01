@@ -1,0 +1,22 @@
+<!-- Exemplo SEM otimização -->
+<article>
+  <h1>Artigo sobre Dieta Saudável</h1>
+  
+  <!-- Problema de CLS: imagem sem width/height explícitos -->
+  <!-- Problema de LCP: imagem pesada sem carregamento diferido -->
+  <img src="dieta_saudavel.jpg" alt="Dieta saudável">
+
+  <p>Conteúdo do artigo com orientações nutricionais...</p>
+
+  <!-- Problema de INP: clique sem feedback visual imediato -->
+  <button id="btnComprar" onclick="processarCompra()">Comprar Agora</button>
+</article>
+
+<script>
+  function processarCompra() {
+    // Simula uma busca assíncrona demorada sem alterar a interface
+    setTimeout(() => {
+      alert("Compra realizada!");
+    }, 2000);
+  }
+</script>

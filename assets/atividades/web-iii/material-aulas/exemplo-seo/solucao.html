@@ -1,0 +1,35 @@
+<!-- Exemplo COM otimização -->
+<article>
+  <h1>Artigo sobre Dieta Saudável</h1>
+  
+  <!-- Solução CLS: dimensões explícitas reservam o espaço no layout previamente -->
+  <!-- Solução LCP: atributo loading="lazy" evita bloquear a renderização inicial -->
+  <img src="dieta_saudavel.jpg" 
+       alt="Dieta saudável" 
+       width="500" 
+       height="300" 
+       loading="lazy">
+
+  <p>Conteúdo do artigo com orientações nutricionais...</p>
+
+  <!-- Solução INP: desabilita o botão e fornece feedback visual imediato -->
+  <button id="btnComprar" onclick="processarCompraOtimizado(this)">
+    <span id="btnText">Comprar Agora</span>
+  </button>
+</article>
+
+<script>
+  function processarCompraOtimizado(btn) {
+    const textSpan = document.getElementById("btnText");
+    
+    // Feedback visual imediato na interface (melhora a resposta percebida)
+    btn.disabled = true;
+    textSpan.innerText = "Carregando...";
+
+    // Executa a operação assíncrona em segundo plano
+    setTimeout(() => {
+      textSpan.innerText = "Concluído!";
+      btn.disabled = false;
+    }, 2000);
+  }
+  </script>
