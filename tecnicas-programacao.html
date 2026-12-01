@@ -52,6 +52,7 @@
         <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>13</span> AGO</div><div><p class="lesson-number">Revisão de POO</p><h3>Modelando o mundo real com objetos</h3><ul><li>Paradigma orientado a objetos, reutilização e manutenção.</li><li>Diferença entre classe e objeto.</li><li>Encapsulamento, herança e polimorfismo aplicados a situações concretas.</li><li>Análise dos sistemas “Pata Saudável” e “Sabor &amp; Arte” para identificar classes, objetos e os pilares da POO.</li></ul><p class="lesson-reflection"><strong>Aprendizado:</strong> os cenários ajudaram a perceber que a modelagem começa antes do código, ao identificar entidades, responsabilidades e regras do domínio.</p></div></div></article>
         <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>20</span> AGO</div><div><p class="lesson-number">POO e boas práticas</p><h3>Da modelagem à implementação</h3><ul><li>Criação, em grupo, de cinco cenários distintos de sistemas.</li><li>Identificação de classes, objetos, herança, polimorfismo e encapsulamento em cada cenário.</li><li>Representação das soluções com código ou pseudocódigo.</li><li>Clareza de nomes, coesão, baixo acoplamento e indentação correta.</li></ul><p class="lesson-reflection"><strong>Aprendizado:</strong> uma solução tecnicamente correta também precisa ser legível e bem organizada para continuar útil à equipe.</p></div></div></article>
         <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>27</span> AGO</div><div><p class="lesson-number">Padrões de projeto</p><h3>Soluções conhecidas para problemas recorrentes</h3><ul><li>Definição e propósito dos design patterns.</li><li>Padrões criacionais, estruturais e comportamentais.</li><li>Exemplos: Adapter, Decorator, Facade, Composite, Observer, Strategy e Command.</li><li>Separação de responsabilidades e comparação entre MVC, MVP e MVVM.</li></ul><p class="lesson-reflection"><strong>Aprendizado:</strong> padrões criam uma linguagem comum, mas precisam ser escolhidos pelo problema que resolvem, e não apenas por serem conhecidos.</p></div></div></article>
+        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>03</span> DEZ</div><div><p class="lesson-number">Atividade final individual · 2026</p><h3>Registro de presença em evento</h3><p>Estudo de caso de uma recepção de workshop ou palestra. A aplicação usa Tkinter para coletar o nome e a origem do participante e SQLite para guardar os registros.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> validar os campos antes de gravar e atualizar a lista depois de salvar ajuda a manter a tela coerente com os dados do banco.</p><a class="download-link" href="#presenca-evento">Ver estudo de caso e código</a></div></div></article>
       </div>
     </section>
 
@@ -149,6 +150,24 @@
     <section id="atividades" class="section activities-section expandable-tasks">
       <div class="section-heading reveal"><p class="eyebrow">Atividades registradas</p><h2>Prática e documentação</h2><p>Enunciados, soluções e trabalhos desenvolvidos ao longo da disciplina.</p></div>
       <div class="tasks-grid">
+        <article class="task-card reveal">
+          <span class="task-type">Avaliação II · Projeto em grupo · Prazo 03/12/2026</span>
+          <h3>Projeto de Programação Orientada a Objetos</h3>
+          <p>Desenvolver um mini-projeto em Python em até seis integrantes. As etapas são modelar as classes e aplicar encapsulamento, implementar comportamentos e <code>__str__</code>, demonstrar herança e polimorfismo e executar os cenários em <code>main.py</code>. Registrar as etapas e a versão final no portfólio.</p>
+          <a class="download-link" href="assets/atividades/tecnicas-programacao/avaliacao-ii-projeto-poo.pdf" download>Baixar enunciado da Avaliação II</a>
+        </article>
+        <article class="task-card reveal">
+          <span class="task-type">Orientações de entrega · Prazo 03/12/2026</span>
+          <h3>Envio do portfólio e vídeo do projeto</h3>
+          <p>Enviar o link do portfólio atualizado no Teams. O grupo deve apresentar as etapas do projeto em um vídeo de até cinco minutos, publicar em uma plataforma de vídeo e enviar o link no Teams.</p>
+          <a class="download-link" href="assets/atividades/tecnicas-programacao/orientacoes-entregas-finais.pdf" download>Baixar orientações de entrega</a>
+        </article>
+        <article class="task-card reveal">
+          <span class="task-type">Atividade final individual · Aula de 03/12/2026</span>
+          <h3>Registro de presença em evento com Tkinter e SQLite</h3>
+          <p>Registrar no portfólio o estudo de caso de uma aplicação desktop que valida os campos, salva uma presença e atualiza a lista na tela.</p>
+          <a class="download-link" href="#presenca-evento">Ver estudo de caso e código</a>
+        </article>
         <article class="task-card completed-task reveal">
           <span class="task-type">Projeto prático · Entregue</span>
           <h3>Sistema de Gestão Financeira com PySide6</h3>
@@ -171,6 +190,24 @@
           <p>Na análise crítica, concluí que a pesquisa apresenta experiências reais e explica bem os benefícios da integração entre IA e BI, mas possui uma amostra limitada e se baseia em percepções, sem medir resultados objetivos antes e depois da implantação. Na prática profissional, esses conceitos podem apoiar sistemas de vendas, previsão de demanda e recomendações, desde que existam dados confiáveis, segurança e supervisão humana.</p>
           <a class="download-link" href="assets/atividades/tecnicas-programacao/relatorio-analise-critica-ia-bi.pdf" download>Baixar relatório final em PDF ↓</a>
         </article>
+      </div>
+    </section>
+
+    <section id="presenca-evento" class="section activity-document-section">
+      <div class="section-heading reveal"><p class="eyebrow">Atividade final individual · 03/12/2026</p><h2>Registro de presença em evento</h2><p>O exemplo integra uma janela Tkinter e um banco SQLite local para acompanhar a chegada dos participantes de um evento.</p></div>
+      <div class="portfolio-activity reveal">
+        <h3>Como o programa funciona</h3>
+        <ol>
+          <li><code>iniciar_banco()</code> cria o arquivo <code>presencas.db</code> e a tabela <code>presencas</code> se ainda não existirem.</li>
+          <li><code>registrar_presenca()</code> verifica nome e origem, exibe um aviso se faltar algum campo e grava os dados por meio de um <code>INSERT</code> parametrizado.</li>
+          <li><code>exibir_presencas()</code> consulta os registros, do mais recente ao mais antigo, e atualiza a lista na janela.</li>
+        </ol>
+        <h3>Como executar</h3>
+        <p>Baixe o código e abra um terminal na pasta do arquivo. Execute <code>python presenca_evento_aluno.py</code> com uma instalação de Python que inclua Tkinter. Use dados fictícios de demonstração. Feche e reabra o programa para conferir se os registros continuam no banco.</p>
+        <div class="integration-downloads">
+          <a class="download-link" href="assets/atividades/tecnicas-programacao/estudo-caso-presenca-evento.pdf" download>Baixar estudo de caso em PDF</a>
+          <a class="download-link" href="assets/atividades/tecnicas-programacao/presenca_evento_aluno.py" download>Baixar código Python</a>
+        </div>
       </div>
     </section>
 
