@@ -52,7 +52,7 @@
         <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>13</span> AGO</div><div><p class="lesson-number">Revisão de POO</p><h3>Modelando o mundo real com objetos</h3><ul><li>Paradigma orientado a objetos, reutilização e manutenção.</li><li>Diferença entre classe e objeto.</li><li>Encapsulamento, herança e polimorfismo aplicados a situações concretas.</li><li>Análise dos sistemas “Pata Saudável” e “Sabor &amp; Arte” para identificar classes, objetos e os pilares da POO.</li></ul><p class="lesson-reflection"><strong>Aprendizado:</strong> os cenários ajudaram a perceber que a modelagem começa antes do código, ao identificar entidades, responsabilidades e regras do domínio.</p></div></div></article>
         <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>20</span> AGO</div><div><p class="lesson-number">POO e boas práticas</p><h3>Da modelagem à implementação</h3><ul><li>Criação, em grupo, de cinco cenários distintos de sistemas.</li><li>Identificação de classes, objetos, herança, polimorfismo e encapsulamento em cada cenário.</li><li>Representação das soluções com código ou pseudocódigo.</li><li>Clareza de nomes, coesão, baixo acoplamento e indentação correta.</li></ul><p class="lesson-reflection"><strong>Aprendizado:</strong> uma solução tecnicamente correta também precisa ser legível e bem organizada para continuar útil à equipe.</p></div></div></article>
         <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>27</span> AGO</div><div><p class="lesson-number">Padrões de projeto</p><h3>Soluções conhecidas para problemas recorrentes</h3><ul><li>Definição e propósito dos design patterns.</li><li>Padrões criacionais, estruturais e comportamentais.</li><li>Exemplos: Adapter, Decorator, Facade, Composite, Observer, Strategy e Command.</li><li>Separação de responsabilidades e comparação entre MVC, MVP e MVVM.</li></ul><p class="lesson-reflection"><strong>Aprendizado:</strong> padrões criam uma linguagem comum, mas precisam ser escolhidos pelo problema que resolvem, e não apenas por serem conhecidos.</p></div></div></article>
-        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>03</span> DEZ</div><div><p class="lesson-number">Atividade final individual · 2026</p><h3>Registro de presença em evento</h3><p>Estudo de caso de uma recepção de workshop ou palestra. A aplicação usa Tkinter para coletar o nome e a origem do participante e SQLite para guardar os registros.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> validar os campos antes de gravar e atualizar a lista depois de salvar ajuda a manter a tela coerente com os dados do banco.</p><a class="download-link" href="#presenca-evento">Ver estudo de caso e código</a></div></div></article>
+        <article class="lesson-detail reveal"><div class="lesson-detail-head"><div class="lesson-date"><span>03</span> DEZ</div><div><p class="lesson-number">Atividade final individual · 2026</p><h3>Registro de presença em evento com POO</h3><p>Estudo de caso em Python com três classes: uma representa a presença, outra salva os registros no SQLite e a terceira controla a janela Tkinter.</p><p class="lesson-reflection"><strong>Aprendizado:</strong> colocar a validação na classe <code>Presenca</code> permite reaproveitar a mesma regra mesmo se a interface mudar.</p><a class="download-link" href="#presenca-evento">Ver estudo de caso e código</a></div></div></article>
       </div>
     </section>
 
@@ -164,8 +164,8 @@
         </article>
         <article class="task-card reveal">
           <span class="task-type">Atividade final individual · Aula de 03/12/2026</span>
-          <h3>Registro de presença em evento com Tkinter e SQLite</h3>
-          <p>Registrar no portfólio o estudo de caso de uma aplicação desktop que valida os campos, salva uma presença e atualiza a lista na tela.</p>
+          <h3>Registro de presença em evento com POO</h3>
+          <p>Aplicar orientação a objetos em Python para modelar uma presença, encapsular as operações do SQLite e construir a interface com Tkinter.</p>
           <a class="download-link" href="#presenca-evento">Ver estudo de caso e código</a>
         </article>
         <article class="task-card completed-task reveal">
@@ -194,19 +194,27 @@
     </section>
 
     <section id="presenca-evento" class="section activity-document-section">
-      <div class="section-heading reveal"><p class="eyebrow">Atividade final individual · 03/12/2026</p><h2>Registro de presença em evento</h2><p>O exemplo integra uma janela Tkinter e um banco SQLite local para acompanhar a chegada dos participantes de um evento.</p></div>
+      <div class="section-heading reveal"><p class="eyebrow">Atividade final individual · 03/12/2026</p><h2>Registro de presença em evento com POO</h2><p>Uma recepção de workshop serve de cenário para aplicar Programação Orientada a Objetos em Python. A janela coleta os dados e a lista é atualizada após cada registro.</p></div>
       <div class="portfolio-activity reveal">
-        <h3>Como o programa funciona</h3>
+        <h3>Como a POO aparece no código</h3>
+        <ul>
+          <li><strong>Classe e objeto:</strong> <code>Presenca</code> define o que é um registro. Cada participante cadastrado cria uma instância com nome e origem próprios.</li>
+          <li><strong>Encapsulamento:</strong> <code>Presenca</code> valida os dados no construtor e oferece propriedades de leitura. O <code>RepositorioPresencas</code> concentra o acesso ao SQLite.</li>
+          <li><strong>Herança:</strong> <code>JanelaPresencas</code> herda de <code>tk.Tk</code> e chama <code>super().__init__()</code> para inicializar a janela antes de montar o formulário.</li>
+          <li><strong>Abstração e composição:</strong> a janela recebe um objeto repositório. Ela chama <code>salvar()</code> e <code>listar()</code> sem precisar conhecer o SQL.</li>
+          <li><strong>Polimorfismo:</strong> ao chamar <code>str(presenca)</code>, o Python usa o método <code>__str__()</code> da classe <code>Presenca</code> para gerar o texto exibido na lista.</li>
+        </ul>
+        <h3>Do formulário à lista de presença</h3>
         <ol>
-          <li><code>iniciar_banco()</code> cria o arquivo <code>presencas.db</code> e a tabela <code>presencas</code> se ainda não existirem.</li>
-          <li><code>registrar_presenca()</code> verifica nome e origem, exibe um aviso se faltar algum campo e grava os dados por meio de um <code>INSERT</code> parametrizado.</li>
-          <li><code>exibir_presencas()</code> consulta os registros, do mais recente ao mais antigo, e atualiza a lista na janela.</li>
+          <li>Ao clicar em <strong>Confirmar Presença</strong>, a janela tenta criar um objeto <code>Presenca</code>. Se faltar nome ou origem, a tela exibe um aviso.</li>
+          <li>O repositório grava a presença no arquivo <code>presencas.db</code> e consulta os registros em ordem do mais recente ao mais antigo.</li>
+          <li>A janela usa a descrição de cada objeto para atualizar a lista.</li>
         </ol>
         <h3>Como executar</h3>
         <p>Baixe o código e abra um terminal na pasta do arquivo. Execute <code>python presenca_evento_aluno.py</code> com uma instalação de Python que inclua Tkinter. Use dados fictícios de demonstração. Feche e reabra o programa para conferir se os registros continuam no banco.</p>
         <div class="integration-downloads">
-          <a class="download-link" href="assets/atividades/tecnicas-programacao/estudo-caso-presenca-evento.pdf" download>Baixar estudo de caso em PDF</a>
-          <a class="download-link" href="assets/atividades/tecnicas-programacao/presenca_evento_aluno.py" download>Baixar código Python</a>
+          <a class="download-link" href="assets/atividades/tecnicas-programacao/estudo-caso-presenca-evento.pdf" download>Baixar material original da aula (PDF)</a>
+          <a class="download-link" href="assets/atividades/tecnicas-programacao/presenca_evento_aluno.py" download>Baixar versão em POO (Python)</a>
         </div>
       </div>
     </section>
